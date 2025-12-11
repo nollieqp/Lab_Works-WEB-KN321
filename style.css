@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+h1 {
+    color: orange;
+    font-size: 1.5em;
+}
+
+.seasons-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.seasons-list > li {
+    list-style-image: url('arrow-right_16.png'); 
+    list-style-position: inside; 
+    padding-left: 5px; 
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.seasons-list ul {
+    list-style-type: none;
+    padding-left: 30px;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.seasons-list ul li {
+    list-style-position: inside;
+    padding-left: 5px; 
+    margin-bottom: 3px;
+}
+
+.winter-months li {
+    list-style-image: url('snowflake_16.png');
+    color: #0077b6;
+}
+
+.spring-months li {
+    list-style-image: url('leaf_g_16.png');
+    color: #4c9a2a;
+}
+
+.summer-months li {
+    list-style-image: url('sun_16.png');
+    color: #ffc300;
+}
+
+.autumn-months li {
+    list-style-image: url('leaf_y_16.png');
+    color: #c9184a; 
+}

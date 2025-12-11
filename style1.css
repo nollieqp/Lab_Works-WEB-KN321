@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+
+.todo-container {
+    width: 100%;
+    max-width: 500px;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+h1 {
+    font-size: 2em;
+    padding: 20px;
+    margin: 0;
+    border-bottom: 1px solid #eee;
+}
+
+#todoList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#todoList li {
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    font-size: 1.1em;
+    position: relative; 
+    cursor: default; 
+}
+
+#todoList li:nth-child(odd) {
+    background-color: #e0f7fa;
+}
+#todoList li:nth-child(even) {
+    background-color: #b2ebf2;
+}
+
+#todoList li.completed {
+    text-decoration: line-through; 
+    color: #888;
+}
+
+#todoList li.completed:nth-child(odd), 
+#todoList li.completed:nth-child(even) {
+    background-color: #e0e0e0;
+}
+
+.delete-btn {
+    color: #e53935;
+    font-size: 1.5em;
+    margin-left: auto;
+    font-weight: normal;
+    padding: 0 5px;
+    opacity: 0.8;
+}
+
+#todoList li::before {
+    content: '☐';
+    font-size: 1.2em;
+    margin-right: 15px;
+    color: #444;
+    min-width: 20px; 
+    text-align: center;
+}
+
+#todoList li.completed::before {
+    content: '☑';
+    color: #4CAF50;
+}
