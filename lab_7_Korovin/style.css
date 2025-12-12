@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    padding: 20px;
+    margin: 0;
+}
+
+.layout-container {
+    width: 800px;
+    margin: 0 auto;
+}
+
+header, nav, aside, main, footer {
+    background-color: #8faec9;
+    border: 2px solid #5d7fa0;
+    padding: 20px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+header, nav, footer {
+    width: 100%;
+    clear: both;
+}
+
+.content-row {
+    width: 100%;
+    overflow: hidden;
+}
+
+aside {
+    float: left;
+    width: 30%;
+    height: 100px;
+}
+
+main {
+    float: right;
+    width: 69%;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+footer {
+    margin-top: 0;
+}

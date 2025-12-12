@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.shutter-container {
+    position: relative;
+    width: 400px;
+    height: 200px;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.content {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    z-index: 0;
+}
+
+.shutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-color: #7b2b58;
+    z-index: 1;
+    transition: transform 0s;
+}
+
+.shutter-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.shutter-right {
+    right: 0;
+    transform-origin: right center;
+}
+
+.shutter-container:hover .shutter {
+    transition: transform 2s ease;
+}
+
+.shutter-container:hover .shutter-left {
+    transform: perspective(600px) rotateY(-80deg);
+}
+
+.shutter-container:hover .shutter-right {
+    transform: perspective(600px) rotateY(80deg);
+}

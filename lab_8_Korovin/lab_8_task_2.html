@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Layout Task</title>
+    <style>
+        /* Скидання стилів */
+        body, h1, h2, p, ul, li {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* --- ФІКСОВАНА ШАПКА (WRAPPER) --- */
+        .fixed-header-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        /* Стилі заголовка */
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        /* Стилі навігації */
+        nav {
+            background-color: #ccc;
+            border-bottom: 2px solid #999;
+        }
+
+        nav ul {
+            display: flex; /* Flexbox для меню */
+            list-style: none;
+        }
+
+        nav li {
+            flex-grow: 1; /* Елементи розтягуються */
+        }
+
+        nav a {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #000;
+            background-color: #e0e0e0;
+            border: 1px solid #bbb;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #d0d0d0;
+        }
+
+        /* --- ОСНОВНИЙ КОНТЕЙНЕР --- */
+        .container {
+            display: flex; /* Flexbox для розмітки сторінки */
+            flex-direction: column; /* За замовчуванням колонка (для мобільних) */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Основний контент */
+        main {
+            background-color: #e8e8e8;
+            padding: 20px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        /* Бокова панель (Aside) */
+        aside {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #ddd;
+            padding: 15px;
+            margin: 0 20px 20px 20px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        footer a {
+            color: purple;
+        }
+
+        /* =========================================
+           МЕДІА-ЗАПИТИ (АДАПТИВНІСТЬ)
+           ========================================= */
+
+        /* 1. Екрани до 400px */
+        @media (max-width: 399px) {
+            /* Відступ body, щоб контент не ховався під фіксованою шапкою */
+            /* Висота header (~60px) + Висота 5 пунктів меню (~200px) = ~260px */
+            body {
+                padding-top: 260px; 
+            }
+
+            /* Меню вертикальне */
+            nav ul {
+                flex-direction: column;
+            }
+
+            /* Aside внизу (порядок за замовчуванням у flex-col) */
+        }
+
+        /* 2. Екрани від 400px до 768px */
+        @media (min-width: 400px) and (max-width: 768px) {
+            /* Відступ body менший, бо меню тепер в рядок */
+            /* Висота header (~60px) + Висота меню (~40px) = ~100px */
+            body {
+                padding-top: 110px;
+            }
+
+            /* Меню горизонтальне */
+            nav ul {
+                flex-direction: row;
+            }
+
+            /* Aside все ще внизу, оскільки .container має flex-direction: column (за замовчуванням) */
+        }
+
+        /* 3. Екрани понад 768px */
+        @media (min-width: 769px) {
+            body {
+                padding-top: 110px;
+            }
+
+            nav ul {
+                flex-direction: row;
+            }
+
+            /* Змінюємо напрямок контейнера на рядок */
+            .container {
+                flex-direction: row;
+                align-items: flex-start; /* Важливо для sticky: вирівнювання по верху */
+                gap: 20px; /* Відступ між Main та Aside */
+            }
+
+            /* Main займає більше місця */
+            main {
+                flex: 3; /* 75% ширини умовно */
+                margin-bottom: 0;
+            }
+
+            /* Aside займає менше місця і стає липким */
+            aside {
+                flex: 1; /* 25% ширини умовно */
+                position: sticky; /* Липке позиціювання */
+                top: 120px; /* Відступ від верху (враховуючи висоту фіксованого меню) */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-header-wrapper">
+        <header>
+            <h1>Document heading</h1>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Jobs</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <main>
+            <h2>Lorem ipsum dolor sit amet.</h2>
+            <br>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corrupti soluta obcaecati suscipit est porro et impedit eaque, totam eius earum repudiandae, voluptatem harum?</p>
+            <br>
+            <p>Vero hic dolor culpa! Impedit quae qui quo suscipit corrupti vel quam dicta soluta doloremque. Doloremque, velit quaerat asperiores delectus accusamus exercitationem!</p>
+            <br>
+            <p>Vero ducimus reprehenderit unde voluptas consequuntur id facilis quaerat ex praesentium, magni inventore, veritatis repellendus accusantium? Sed quisquam in voluptatibus minus amet voluptatem iste at expedita laborum libero.</p>
+            <br>
+            <p>Mollitia aliquid, ut iusto quis provident voluptate praesentium facilis! Porro dolor ab similique ullam cupiditate pariatur explicabo iure deleniti optio doloribus rem nesciunt blanditiis repellendus voluptates autem molestiae, soluta eaque mollitia assumenda necessitatibus, veniam nihil.</p>
+            <br>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio, quia. Dicta nemo, voluptatum officiis quam at, facere, veritatis saep.</p>
+            <br>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio, quia. Dicta nemo, voluptatum officiis quam at, facere, veritatis saep.</p>
+            <br>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio, quia. Dicta nemo, voluptatum officiis quam at, facere, veritatis saep.</p>
+        </main>
+
+        <aside>
+            <h3>Aside heading</h3>
+            <br>
+            <p>Rerum officia consectetur blanditiis architecto sit laboriosam dolorum animi repellendus, debitis laudantium eaque voluptate ab reprehenderit</p>
+        </aside>
+    </div>
+
+    <footer>
+        Copyright © 2024 <a href="#">My Site</a>
+    </footer>
+
+</body>
+</html>

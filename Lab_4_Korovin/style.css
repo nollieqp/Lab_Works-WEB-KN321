@@ -1,0 +1,97 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.product-card {
+    width: 240px;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.image-wrapper {
+    background-color: #ffffff;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #eee;
+}
+
+.product-img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 15px 20px 20px 20px;
+    text-align: center;
+}
+
+.product-name {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.product-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.spec-label {
+    font-weight: bold;
+    color: #444;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.btn {
+    flex: 1;
+    padding: 8px 0;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: transparent;
+    border: 1px solid;
+    transition: all 0.2s ease;
+    font-weight: bold;
+}
+
+.btn-edit {
+    color: #3498db;
+    border-color: #3498db;
+}
+
+.btn-edit:hover {
+    background-color: #3498db;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(52, 152, 219, 0.4);
+}
+
+.btn-delete {
+    color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.btn-delete:hover {
+    background-color: #e74c3c;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(231, 76, 60, 0.4);
+}

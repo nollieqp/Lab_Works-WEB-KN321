@@ -1,0 +1,71 @@
+.schedule {
+    border-collapse: collapse;
+    width: 600px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border: 2px solid black;
+}
+
+.schedule caption {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.schedule th, .schedule td {
+    border: 1px solid black;
+    text-align: center;
+    padding: 5px;
+}
+
+.schedule thead th {
+    background-color: #e6f5ea;
+    font-weight: bold;
+}
+
+.header-green {
+    background-color: #dbeed5; 
+}
+
+.header-col, .header-aud {
+    background-color: #e6f5ea;
+    vertical-align: middle;
+}
+
+.day-col {
+    background-color: #dae1f8;
+    font-weight: bold;
+    vertical-align: middle;
+    width: 30px;
+    line-height: 1.5;
+}
+
+.thick-top td {
+    border-top: 2px solid black;
+}
+
+.dashed-bottom {
+    border-bottom: 1px dashed #555 !important;
+}
+
+.dashed-right {
+    border-right: 1px dashed #555 !important;
+}
+
+.left-align {
+    text-align: left;
+    padding-left: 10px;
+    vertical-align: top;
+}
+
+.teacher {
+    float: right;
+    font-style: italic;
+    margin-left: 10px;
+}
+
+.pair-num { width: 30px; font-weight: bold; background-color: #f0f0f0; }
+.week-num { width: 30px; font-style: italic; background-color: #f9f9f9; }
+.aud { width: 50px; }
